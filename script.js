@@ -25,19 +25,6 @@ let socialNetworks = [
   }
 ];
 
-function registerVisit() {
-  fetch('https://api.counterapi.dev/v2/americavirtual-firmas/visitas/up')
-    .then(res => {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(data => {
-      const el = document.getElementById('visit-count');
-      if (el && data.count !== undefined) el.innerText = data.count;
-    })
-    .catch(err => console.error('Error al actualizar contador:', err));
-}
-
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
