@@ -91,14 +91,14 @@ function buildCleanSignatureHTML() {
     </td>
   `).join('');
 
-  return `<table width="490" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 490px; min-width: 490px; max-width: 490px; table-layout: fixed; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35; color: #64748B; text-align: left;">
+  return `<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 580px; min-width: 580px; max-width: 580px; table-layout: fixed; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35; color: #64748B; text-align: left;">
   <tr>
-    <td width="165" style="width: 165px; min-width: 165px; max-width: 165px; vertical-align: middle; text-align: center; padding: 4px 22px 4px 0;">
+    <td width="155" style="width: 155px; min-width: 155px; max-width: 155px; vertical-align: middle; text-align: center; padding: 4px 18px 4px 0;">
       <a href="${webHref}" target="_blank" style="text-decoration: none; display: inline-block; background-color: #ffffff; border-radius: 8px; padding: 4px;">
-        <img src="${logoUrl}" alt="América Virtual" width="135" style="display: block; border: 0; width: 135px; max-width: 135px; height: auto; outline: none;" />
+        <img src="${logoUrl}" alt="América Virtual" width="130" style="display: block; border: 0; width: 130px; max-width: 130px; height: auto; outline: none;" />
       </a>
     </td>
-    <td width="325" style="width: 325px; min-width: 325px; max-width: 325px; vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 22px; word-wrap: break-word; overflow-wrap: break-word;">
+    <td width="425" style="width: 425px; min-width: 425px; max-width: 425px; vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 20px; word-wrap: break-word; overflow-wrap: break-word;">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 100%;">
         <tr>
           <td style="padding: 0 0 5px 0;">
