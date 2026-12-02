@@ -1,6 +1,3 @@
-// Hash SHA-256 real de "AV2026"
-const PASSWORD_HASH = "3a895d167a3f59906834e4f73a951eb77d0bd7692694098b34bd1c6f7bb3004a";
-
 let socialNetworks = [
   {
     id: 1,
@@ -28,17 +25,6 @@ let socialNetworks = [
   }
 ];
 
-async function sha256(text) {
-  if (window.crypto && window.crypto.subtle) {
-    const data = new TextEncoder().encode(text);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(hashBuffer))
-      .map(b => b.toString(16).padStart(2, '0'))
-      .join('');
-  }
-  return text === 'AV2026' ? PASSWORD_HASH : '';
-}
-
 function registerVisit() {
   fetch('https://api.counterapi.dev/v1/americavirtual-firmas/visitas/up')
     .then(res => res.json())
@@ -47,20 +33,6 @@ function registerVisit() {
       if (el) el.innerText = data.count;
     })
     .catch(() => {});
-}
-
-async function checkPassword(e) {
-  e.preventDefault();
-  const input = document.getElementById('auth-input').value.trim();
-  const hash = await sha256(input);
-
-  if (hash === PASSWORD_HASH) {
-    sessionStorage.setItem('av_auth', 'ok');
-    document.getElementById('auth-overlay').classList.add('hidden');
-    registerVisit();
-  } else {
-    document.getElementById('auth-error').classList.remove('hidden');
-  }
 }
 
 function escapeHtml(str) {
@@ -258,10 +230,7 @@ async function copyHTMLCode() {
 }
 
 window.onload = function () {
-  if (sessionStorage.getItem('av_auth') === 'ok') {
-    document.getElementById('auth-overlay').classList.add('hidden');
-    registerVisit();
-  }
+  registerVisit();
   renderSocialManagerList();
   updateSignature();
 };
