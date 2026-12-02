@@ -61,19 +61,56 @@ function toggleSocialManager() {
   chevron.classList.toggle('rotate-180');
 }
 
+// Mide el ancho real en píxeles de cada línea en Arial para ajustar la tabla sin que se vaya al 100%
+const measureCanvas = document.createElement('canvas');
+const measureCtx = measureCanvas.getContext('2d');
+
+function measureTextWidth(text, font) {
+  measureCtx.font = font;
+  return Math.ceil(measureCtx.measureText(text).width);
+}
+
+function calculateRightColumnWidth(nameRaw, roleRaw, addressRaw, webRaw, phoneRaw, isPhoneActive) {
+  const widths = [
+    measureTextWidth(nameRaw.toUpperCase(), 'bold 13.5px Arial, Helvetica, sans-serif'),
+    measureTextWidth(roleRaw.toUpperCase(), 'bold 11px Arial, Helvetica, sans-serif'),
+    measureTextWidth(addressRaw, '11.5px Arial, Helvetica, sans-serif'),
+    measureTextWidth(webRaw, '500 11.5px Arial, Helvetica, sans-serif')
+  ];
+
+  if (isPhoneActive && phoneRaw) {
+    widths.push(measureTextWidth('Tel: ' + phoneRaw, '11.5px Arial, Helvetica, sans-serif'));
+  }
+
+  // Ancho máximo de texto + 20px de padding izquierdo de la celda + 16px de margen de seguridad por renderizado en clientes de correo
+  const neededWidth = Math.max(...widths) + 36;
+
+  // Mínimo 260px para que no quede muy angosta, máximo 680px para que no desborde correos estándar
+  return Math.min(Math.max(neededWidth, 260), 680);
+}
+
 function buildCleanSignatureHTML() {
-  const name = escapeHtml(document.getElementById('in-name').value.trim() || 'NOMBRE Y APELLIDO');
-  const role = escapeHtml(document.getElementById('in-role').value.trim() || 'CARGO / PUESTO');
-  const address = escapeHtml(document.getElementById('in-address').value.trim());
+  const nameRaw = document.getElementById('in-name').value.trim() || 'NOMBRE Y APELLIDO';
+  const roleRaw = document.getElementById('in-role').value.trim() || 'CARGO / PUESTO';
+  const addressRaw = document.getElementById('in-address').value.trim();
   const webRaw = document.getElementById('in-web').value.trim();
-  const webText = escapeHtml(webRaw);
-  const webHref = escapeHtml(webRaw.startsWith('http') ? webRaw : 'https://' + webRaw);
-  const logoUrl = escapeHtml(document.getElementById('in-logo').value.trim());
+  const logoRaw = document.getElementById('in-logo').value.trim();
 
   const isPhoneActive = document.getElementById('check-phone').checked;
   const phoneRaw = document.getElementById('in-phone').value.trim();
+
+  const name = escapeHtml(nameRaw);
+  const role = escapeHtml(roleRaw);
+  const address = escapeHtml(addressRaw);
+  const webText = escapeHtml(webRaw);
+  const webHref = escapeHtml(webRaw.startsWith('http') ? webRaw : 'https://' + webRaw);
+  const logoUrl = escapeHtml(logoRaw);
   const phoneText = escapeHtml(phoneRaw);
   const phoneHref = escapeHtml('tel:' + phoneRaw.replace(/\s+/g, ''));
+
+  const logoColWidth = 155;
+  const rightColWidth = calculateRightColumnWidth(nameRaw, roleRaw, addressRaw, webRaw, phoneRaw, isPhoneActive);
+  const totalTableWidth = logoColWidth + rightColWidth;
 
   const phoneRowHTML = (isPhoneActive && phoneRaw)
     ? `<tr>
@@ -91,14 +128,14 @@ function buildCleanSignatureHTML() {
     </td>
   `).join('');
 
-  return `<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 580px; min-width: 580px; max-width: 580px; table-layout: fixed; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35; color: #64748B; text-align: left;">
+  return `<table width="${totalTableWidth}" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: ${totalTableWidth}px; min-width: ${totalTableWidth}px; max-width: ${totalTableWidth}px; table-layout: fixed; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35; color: #64748B; text-align: left;">
   <tr>
-    <td width="155" style="width: 155px; min-width: 155px; max-width: 155px; vertical-align: middle; text-align: center; padding: 4px 18px 4px 0;">
+    <td width="${logoColWidth}" style="width: ${logoColWidth}px; min-width: ${logoColWidth}px; max-width: ${logoColWidth}px; vertical-align: middle; text-align: center; padding: 4px 18px 4px 0;">
       <a href="${webHref}" target="_blank" style="text-decoration: none; display: inline-block; background-color: #ffffff; border-radius: 8px; padding: 4px;">
         <img src="${logoUrl}" alt="América Virtual" width="130" style="display: block; border: 0; width: 130px; max-width: 130px; height: auto; outline: none;" />
       </a>
     </td>
-    <td width="425" style="width: 425px; min-width: 425px; max-width: 425px; vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 20px; word-wrap: break-word; overflow-wrap: break-word;">
+    <td width="${rightColWidth}" style="width: ${rightColWidth}px; min-width: ${rightColWidth}px; max-width: ${rightColWidth}px; vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 20px; word-wrap: break-word; overflow-wrap: break-word;">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 100%;">
         <tr>
           <td style="padding: 0 0 5px 0;">
