@@ -26,13 +26,16 @@ let socialNetworks = [
 ];
 
 function registerVisit() {
-  fetch('https://api.counterapi.dev/v1/americavirtual-firmas/visitas/up')
-    .then(res => res.json())
+  fetch('https://api.counterapi.dev/v2/americavirtual-firmas/visitas/up')
+    .then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
     .then(data => {
       const el = document.getElementById('visit-count');
-      if (el) el.innerText = data.count;
+      if (el && data.count !== undefined) el.innerText = data.count;
     })
-    .catch(() => {});
+    .catch(err => console.error('Error al actualizar contador:', err));
 }
 
 function escapeHtml(str) {
