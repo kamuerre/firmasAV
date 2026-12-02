@@ -1,5 +1,5 @@
-// Hash SHA-256 de la contraseña (por defecto: AV2026)
-const PASSWORD_HASH = "e3682e467c72125951492578459e1230270062e1189872748112627968098229";
+// Hash SHA-256 real de "AV2026"
+const PASSWORD_HASH = "3a895d167a3f59906834e4f73a951eb77d0bd7692694098b34bd1c6f7bb3004a";
 
 let socialNetworks = [
   {
@@ -29,11 +29,14 @@ let socialNetworks = [
 ];
 
 async function sha256(text) {
-  const data = new TextEncoder().encode(text);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('');
+  if (window.crypto && window.crypto.subtle) {
+    const data = new TextEncoder().encode(text);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return text === 'AV2026' ? PASSWORD_HASH : '';
 }
 
 function registerVisit() {
@@ -48,7 +51,7 @@ function registerVisit() {
 
 async function checkPassword(e) {
   e.preventDefault();
-  const input = document.getElementById('auth-input').value;
+  const input = document.getElementById('auth-input').value.trim();
   const hash = await sha256(input);
 
   if (hash === PASSWORD_HASH) {
