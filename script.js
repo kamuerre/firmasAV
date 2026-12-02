@@ -108,7 +108,7 @@ function buildCleanSignatureHTML() {
   const phoneText = escapeHtml(phoneRaw);
   const phoneHref = escapeHtml('tel:' + phoneRaw.replace(/\s+/g, ''));
 
-  const logoColWidth = 155;
+  const logoColWidth = 175;
   const rightColWidth = calculateRightColumnWidth(nameRaw, roleRaw, addressRaw, webRaw, phoneRaw, isPhoneActive);
   const totalTableWidth = logoColWidth + rightColWidth;
 
@@ -130,12 +130,12 @@ function buildCleanSignatureHTML() {
 
   return `<table width="${totalTableWidth}" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: ${totalTableWidth}px; min-width: ${totalTableWidth}px; max-width: ${totalTableWidth}px; table-layout: fixed; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35; color: #64748B; text-align: left;">
   <tr>
-    <td width="${logoColWidth}" style="width: ${logoColWidth}px; min-width: ${logoColWidth}px; max-width: ${logoColWidth}px; vertical-align: middle; text-align: center; padding: 4px 18px 4px 0;">
+    <td width="${logoColWidth}" style="box-sizing: border-box; width: ${logoColWidth}px; min-width: ${logoColWidth}px; max-width: ${logoColWidth}px; vertical-align: middle; text-align: center; padding: 4px 22px 4px 0;">
       <a href="${webHref}" target="_blank" style="text-decoration: none; display: inline-block; background-color: #ffffff; border-radius: 8px; padding: 4px;">
-        <img src="${logoUrl}" alt="América Virtual" width="130" style="display: block; border: 0; width: 130px; max-width: 130px; height: auto; outline: none;" />
+        <img src="${logoUrl}" alt="América Virtual" width="135" style="display: block; border: 0; width: 135px; min-width: 135px; max-width: 135px; height: auto; outline: none;" />
       </a>
     </td>
-    <td width="${rightColWidth}" style="width: ${rightColWidth}px; min-width: ${rightColWidth}px; max-width: ${rightColWidth}px; vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 20px; word-wrap: break-word; overflow-wrap: break-word;">
+    <td width="${rightColWidth}" style="box-sizing: border-box; width: ${rightColWidth}px; min-width: ${rightColWidth}px; max-width: ${rightColWidth}px; vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 22px; word-wrap: break-word; overflow-wrap: break-word;">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 100%;">
         <tr>
           <td style="padding: 0 0 5px 0;">
