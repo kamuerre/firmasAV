@@ -115,7 +115,7 @@ function buildCleanSignatureHTML() {
   const phoneRowHTML = (isPhoneActive && phoneRaw)
     ? `<tr>
         <td style="padding: 0 0 4px 0; color: #64748B; font-size: 11.5px; line-height: 1.35; font-family: Arial, Helvetica, sans-serif;">
-          <strong style="color: #64748B;">Tel:</strong> <a href="${phoneHref}" style="color: #64748B; text-decoration: none;">${phoneText}</a>
+          <strong style="color: #64748B;">Tel:</strong> <a href="${phoneHref}" style="color: #64748B; text-decoration: none;"><span style="color: #64748B;">${phoneText}</span></a>
         </td>
       </tr>`
     : '';
@@ -147,7 +147,7 @@ function buildCleanSignatureHTML() {
         <tr>
           <td style="padding: 0 0 7px 0; color: #64748B; font-size: 11.5px; line-height: 1.35; font-family: Arial, Helvetica, sans-serif;">
             <div style="margin-bottom: 2px; color: #64748B;">${address}</div>
-            <div><a href="${webHref}" target="_blank" style="color: #0EA5E9; text-decoration: none; font-weight: 500;">${webText}</a></div>
+            <div><a href="${webHref}" target="_blank" style="color: #000000 !important; text-decoration: none !important; font-weight: 500;"><span style="color: #000000 !important;">${webText}</span></a></div>
           </td>
         </tr>
         <tr>
