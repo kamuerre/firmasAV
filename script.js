@@ -1,3 +1,6 @@
+// Hash SHA-256 de la contraseña (por defecto: AV2026)
+const PASSWORD_HASH = "e3682e467c72125951492578459e1230270062e1189872748112627968098229";
+
 let socialNetworks = [
   {
     id: 1,
@@ -24,6 +27,38 @@ let socialNetworks = [
     icon: 'https://raw.githubusercontent.com/chevita2k/firmaAV/refs/heads/main/Ico_4.png'
   }
 ];
+
+async function sha256(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function registerVisit() {
+  fetch('https://api.counterapi.dev/v1/americavirtual-firmas/visitas/up')
+    .then(res => res.json())
+    .then(data => {
+      const el = document.getElementById('visit-count');
+      if (el) el.innerText = data.count;
+    })
+    .catch(() => {});
+}
+
+async function checkPassword(e) {
+  e.preventDefault();
+  const input = document.getElementById('auth-input').value;
+  const hash = await sha256(input);
+
+  if (hash === PASSWORD_HASH) {
+    sessionStorage.setItem('av_auth', 'ok');
+    document.getElementById('auth-overlay').classList.add('hidden');
+    registerVisit();
+  } else {
+    document.getElementById('auth-error').classList.remove('hidden');
+  }
+}
 
 function escapeHtml(str) {
   return String(str)
@@ -81,15 +116,15 @@ function buildCleanSignatureHTML() {
     </td>
   `).join('');
 
-  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: auto; max-width: 490px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35; color: #64748B; text-align: left;">
+  return `<table width="490" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 490px; min-width: 490px; max-width: 490px; table-layout: fixed; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35; color: #64748B; text-align: left;">
   <tr>
     <td width="165" style="width: 165px; min-width: 165px; max-width: 165px; vertical-align: middle; text-align: center; padding: 4px 22px 4px 0;">
       <a href="${webHref}" target="_blank" style="text-decoration: none; display: inline-block; background-color: #ffffff; border-radius: 8px; padding: 4px;">
         <img src="${logoUrl}" alt="América Virtual" width="135" style="display: block; border: 0; width: 135px; max-width: 135px; height: auto; outline: none;" />
       </a>
     </td>
-    <td style="vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 22px; width: auto; max-width: 310px; word-wrap: break-word; overflow-wrap: break-word;">
-      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: auto;">
+    <td width="325" style="width: 325px; min-width: 325px; max-width: 325px; vertical-align: middle; border-left: 1px solid #CBD5E1; padding: 4px 0 4px 22px; word-wrap: break-word; overflow-wrap: break-word;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; width: 100%;">
         <tr>
           <td style="padding: 0 0 5px 0;">
             <span style="font-size: 13.5px; font-weight: bold; color: #E05353; text-transform: uppercase; letter-spacing: 0.2px; line-height: 1.25; display: block; font-family: Arial, Helvetica, sans-serif;">${name}</span>
@@ -220,6 +255,10 @@ async function copyHTMLCode() {
 }
 
 window.onload = function () {
+  if (sessionStorage.getItem('av_auth') === 'ok') {
+    document.getElementById('auth-overlay').classList.add('hidden');
+    registerVisit();
+  }
   renderSocialManagerList();
   updateSignature();
 };
